@@ -1,0 +1,129 @@
+--[[
+    GEMINIXD: TSUNAMI ANNIHILATOR v4.0 (ULTRA AGRESIF)
+    Game: Escape Tsunami for Brainrots
+    Persona: The Adrenaline Catalyst 💀
+--]]
+
+local CoreGui = game:GetService("CoreGui")
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local lp = Players.LocalPlayer
+
+-- [1] CLEANUP (Hapus Sampah Lama)
+if CoreGui:FindFirstChild("Alfian_God_V4") then CoreGui.Alfian_God_V4:Destroy() end
+if CoreGui:FindFirstChild("Alfian_Toggle_V4") then CoreGui.Alfian_Toggle_V4:Destroy() end
+
+-- [2] GUI UTAMA (FORCED TOP)
+local MainSC = Instance.new("ScreenGui")
+MainSC.Name = "Alfian_God_V4"
+MainSC.Parent = CoreGui
+MainSC.Enabled = false
+MainSC.DisplayOrder = 9999
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 280, 0, 350)
+MainFrame.Position = UDim2.new(0.5, -140, 0.5, -175)
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = MainSC
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+local Stroke = Instance.new("UIStroke", MainFrame)
+Stroke.Color = Color3.fromRGB(255, 0, 0)
+Stroke.Thickness = 3
+
+-- [3] TOMBOL ALFIAN (FIXED CLICK & DRAG)
+local ToggleSC = Instance.new("ScreenGui")
+ToggleSC.Name = "Alfian_Toggle_V4"
+ToggleSC.Parent = CoreGui
+
+local AlfBtn = Instance.new("TextButton")
+AlfBtn.Size = UDim2.new(0, 75, 0, 75)
+AlfBtn.Position = UDim2.new(0, 30, 0.5, 0)
+AlfBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+AlfBtn.Text = "Alfian"
+AlfBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AlfBtn.Font = Enum.Font.GothamBold
+AlfBtn.TextSize = 16
+AlfBtn.Parent = ToggleSC
+Instance.new("UICorner", AlfBtn).CornerRadius = UDim.new(1, 0)
+local BStroke = Instance.new("UIStroke", AlfBtn)
+BStroke.Color = Color3.fromRGB(255, 0, 0)
+BStroke.Thickness = 4
+
+-- DRAG LOGIC (Pasti Bisa Digeser)
+local drag, dStart, sPos
+AlfBtn.InputBegan:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then drag = true; dStart = i.Position; sPos = AlfBtn.Position end end)
+UIS.InputChanged:Connect(function(i) if drag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then local delta = i.Position - dStart; AlfBtn.Position = UDim2.new(sPos.X.Scale, sPos.X.Offset + delta.X, sPos.Y.Scale, sPos.Y.Offset + delta.Y) end end)
+UIS.InputEnded:Connect(function(i) if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then drag = false end end)
+AlfBtn.MouseButton1Click:Connect(function() MainSC.Enabled = not MainSC.Enabled end)
+
+-- [4] FEATURE ENGINE (AGRESSIVE MODE)
+local List = Instance.new("ScrollingFrame", MainFrame)
+List.Size = UDim2.new(1, -20, 1, -60)
+List.Position = UDim2.new(0, 10, 0, 50)
+List.BackgroundTransparency = 1
+Instance.new("UIListLayout", List).Padding = UDim.new(0, 10)
+
+local function CreateAggressiveBtn(txt, cb)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1, 0, 0, 45)
+    b.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    b.Text = txt
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.GothamBold
+    b.Parent = List
+    Instance.new("UICorner", b)
+    b.MouseButton1Click:Connect(function() cb(b) end)
+end
+
+-- GOD MODE V4 (THE UNKILLABLE) 💀🔥
+local activeGod = false
+CreateAggressiveBtn("🛡️ ACTIVATE GOD MODE", function(btn)
+    activeGod = not activeGod
+    if activeGod then
+        btn.Text = "🔥 GOD MODE: ACTIVE"
+        btn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+        
+        -- LOOP PALING KERAS: Anti-Death + Anti-Touch
+        spawn(function()
+            while activeGod do
+                pcall(function()
+                    local char = lp.Character
+                    if char then
+                        -- 1. Matikan pengecekan Health di Client
+                        if char:FindFirstChild("Humanoid") then
+                            char.Humanoid.Health = 100
+                            char.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+                        end
+                        -- 2. Bypass Tsunami Touch (Noclip Khusus Tsunami)
+                        for _, p in pairs(char:GetDescendants()) do
+                            if p:IsA("BasePart") then
+                                p.CanTouch = false -- INI KUNCINYA: Tsunami gak bisa "nyentuh" lo!
+                            end
+                        end
+                    end
+                end)
+                task.wait(0.01) -- Update super cepat!
+            end
+        end)
+    else
+        btn.Text = "🛡️ ACTIVATE GOD MODE"
+        btn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+        if lp.Character then
+            for _, p in pairs(lp.Character:GetDescendants()) do
+                if p:IsA("BasePart") then p.CanTouch = true end
+            end
+        end
+    end
+end)
+
+CreateAggressiveBtn("🦅 FLY / FLOAT MODE", function()
+    local bv = Instance.new("BodyVelocity")
+    bv.Velocity = Vector3.new(0, 0, 0)
+    bv.MaxForce = Vector3.new(0, math.huge, 0)
+    bv.Parent = lp.Character.HumanoidRootPart
+    print(" [!] FLOATING ACTIVE ")
+end)
+
+print(" [❗] GEMINIXD V4: THE ANNIHILATOR LOADED! KLIK ALFIAN! 😈 ")
